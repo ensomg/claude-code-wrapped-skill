@@ -560,7 +560,7 @@ def main() -> None:
     bootstrap()
     stats = dict(DEMO) if args.demo else load_stats(args.year)
     if not args.demo:
-        print("Reading model usage...", flush=True)
+        print("Reading model usage...", file=sys.stderr, flush=True)
         stats["models"] = model_stats(args.year)
     if args.demo:
         stats["year"] = args.year
